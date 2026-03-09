@@ -1,0 +1,150 @@
+:root {
+    --gold: #d4af37;
+    --dark: #1a1a1a;
+    --light: #f7f7f7;
+    --white: #ffffff;
+    --whatsapp: #25D366;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--light); color: var(--dark); scroll-behavior: smooth; }
+
+/* NAVBAR */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 5%; background: var(--white);
+    position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-height: 100px;
+}
+.logo-container { display: flex; align-items: center; gap: 12px; }
+.nav-logo { height: 85px; width: auto; object-fit: contain; }
+.logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.logo-text span { color: var(--gold); }
+
+.nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--dark); font-size: 14px; font-weight: 500; }
+.btn-rdv { background: var(--dark); color: white !important; padding: 8px 15px; border-radius: 4px; }
+
+/* HERO */
+.hero {
+    height: 40vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/hero.jpg');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+}
+
+/* GRILLE - CADRES MOYENS */
+.container { padding: 30px 5%; }
+.category-section { margin-bottom: 50px; }
+.section-title { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 30px; font-size: 26px; }
+
+.garment-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Taille moyenne optimisée */
+    gap: 20px; 
+}
+
+.garment-card { 
+    background: var(--white); border-radius: 6px; overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06); transition: 0.3s;
+}
+.garment-card:hover { transform: translateY(-5px); }
+
+.garment-img-container { 
+    height: 320px; /* HAUTEUR MOYENNE CORRIGÉE */
+    position: relative; overflow: hidden; 
+}
+.garment-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+.garment-info { padding: 15px; text-align: center; }
+.garment-info h3 { font-size: 16px; margin-bottom: 10px; font-weight: 600; }
+
+.btn-whatsapp { 
+    display: block; background: var(--whatsapp); color: white; 
+    text-decoration: none; padding: 8px; border-radius: 4px; font-size: 13px; font-weight: 600;
+}
+
+.whatsapp-float {
+    position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px;
+    background: var(--whatsapp); border-radius: 50%; display: flex; 
+    align-items: center; justify-content: center; z-index: 2000; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.whatsapp-float img { width: 28px; }
+
+footer { background: var(--dark); color: white; text-align: center; padding: 25px; font-size: 14px; }
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .nav-logo { height: 65px; }
+    .garment-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } /* 2 par ligne sur mobile pour plus de clarté */
+    .garment-img-container { height: 220px; }
+    .garment-info h3 { font-size: 14px; }
+}
+/* SECTION HISTOIRE */
+.about-section {
+    background-color: var(--white);
+    padding: 80px 8%;
+    margin-top: 40px;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.about-features {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.feature {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.about-image {
+    flex: 1;
+    height: 400px;
+}
+
+.atelier-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 20px 20px 0px var(--gold); /* Effet design élégant */
+}
+
+/* RESPONSIVE HISTOIRE */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+    }
+    .about-image {
+        height: 300px;
+        order: -1; /* Image au-dessus du texte sur mobile */
+    }
+    .about-features {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .atelier-photo {
+        box-shadow: 10px 10px 0px var(--gold);
+    }
+}
